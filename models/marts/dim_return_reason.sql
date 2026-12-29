@@ -1,4 +1,7 @@
 SELECT
-    return_id AS return_reason_id,
+    ROW_NUMBER() OVER (ORDER BY reason)::INT AS return_reason_id,
     reason
-FROM {{ref('stg_returns')}}
+FROM (
+    SELECT DISTINCT reason
+    FROM {{ ref('stg_returns')}}
+)

@@ -1,5 +1,9 @@
+WITH d AS (
+     SELECT DISTINCT order_date
+     FROM {{ref('stg_orders')}}
+)
 SELECT
-     ROW_NUMBER() OVER(ORDER BY order_date)::INT AS date_id,
+     TO_CHAR(order_date, 'YYYYMMDD')::INT AS date_id,
      order_date,
      EXTRACT(DAY FROM order_date)::INT AS day,
      EXTRACT(MONTH FROM order_date)::INT AS month,
@@ -9,4 +13,4 @@ SELECT
      EXTRACT(WEEK FROM order_date)::INT AS week,
      TO_CHAR(order_date,'Month')::VARCHAR(20) AS month_name,
      EXTRACT(QUARTER FROM order_date)::INT AS quarter
-FROM {{ref('stg_orders')}}
+FROM d

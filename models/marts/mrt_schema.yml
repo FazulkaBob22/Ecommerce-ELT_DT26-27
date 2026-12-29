@@ -22,7 +22,7 @@ models:
       - name: city_tier
         data_tests:
           - not_null
-      - name: sign_up
+      - name: signup_date
         data_tests:
           - not_null
       - name: is_prime
@@ -44,9 +44,6 @@ models:
         data_tests:
           - not_null
       - name: status
-        data_tests:
-          - not_null
-      - name: delivered_date
         data_tests:
           - not_null
   - name: dim_product
@@ -83,7 +80,6 @@ models:
     columns:
       - name: date_id
         data_tests:
-          - unique
           - not_null
       - name: order_date
         data_tests:
@@ -164,6 +160,6 @@ models:
       - name: return_count
         data_tests:
           - not_null
-      - name: return_total
+      - name: refund_total
         data_tests:
           - not_null

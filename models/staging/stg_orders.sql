@@ -6,5 +6,5 @@ SELECT
     NULLIF(TRIM(payment_method),'') AS payment_method,
     COALESCE(NULLIF(TRIM(coupon_code),''), 'none') AS coupon_code,
     NULLIF(TRIM(status),'') AS status,
-    delivered       --pridanie delivered lebo chybali
+    delivered
 FROM {{source('bronze', 'orders')}}
