@@ -1,0 +1,11 @@
+version: 1
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: customers
+      - name: order_items
+      - name: orders
+      - name: products
+      - name: returns
