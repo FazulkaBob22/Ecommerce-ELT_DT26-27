@@ -1,0 +1,169 @@
+version: 2
+
+models:
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: full_name
+        data_tests:
+          - not_null
+      - name: email
+        data_tests:
+          - not_null
+      - name: city
+        data_tests:
+          - not_null
+      - name: state
+        data_tests:
+          - not_null
+      - name: city_tier
+        data_tests:
+          - not_null
+      - name: sign_up
+        data_tests:
+          - not_null
+      - name: is_prime
+        data_tests:
+          - not_null
+  - name: dim_order
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: channel
+        data_tests:
+          - not_null
+      - name: payment_method
+        data_tests:
+          - not_null
+      - name: coupon_code
+        data_tests:
+          - not_null
+      - name: status
+        data_tests:
+          - not_null
+      - name: delivered_date
+        data_tests:
+          - not_null
+  - name: dim_product
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+      - name: category
+        data_tests:
+          - not_null
+      - name: product_name
+        data_tests:
+          - not_null
+      - name: list_price
+        data_tests:
+          - not_null
+      - name: seller_city
+        data_tests:
+          - not_null
+      - name: launched_on
+        data_tests:
+          - not_null
+  - name: dim_return_reason
+    columns:
+      - name: return_reason_id
+        data_tests:
+          - unique
+          - not_null
+      - name: reason
+        data_tests:
+          - not_null
+  - name: dim_date
+    columns:
+      - name: date_id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_date
+        data_tests:
+          - not_null
+      - name: day
+        data_tests:
+          - not_null
+      - name: month
+        data_tests:
+          - not_null
+      - name: year
+        data_tests:
+          - not_null
+      - name: day_of_week
+        data_tests:
+          - not_null
+      - name: day_name
+        data_tests:
+          - not_null
+      - name: week
+        data_tests:
+          - not_null
+      - name: month_name
+        data_tests:
+          - not_null
+      - name: quarter
+        data_tests:
+          - not_null
+  - name: fact_order_item
+    columns:
+      - name: item_id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_order')
+                field: order_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref("dim_product")
+                field: product_id
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref("dim_date")
+                field: date_id
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref("dim_customer")
+                field: customer_id
+      - name: return_reason_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref("dim_return_reason")
+                field: return_reason_id
+      - name: quantity
+        data_tests:
+          - not_null
+      - name: unit_price
+        data_tests:
+          - not_null
+      - name: discount_pct
+        data_tests:
+          - not_null
+      - name: return_count
+        data_tests:
+          - not_null
+      - name: return_total
+        data_tests:
+          - not_null
