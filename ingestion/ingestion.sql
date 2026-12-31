@@ -9,8 +9,8 @@ CREATE TABLE IF NOT EXISTS bronze.customers (
     full_name VARCHAR(50),
     email VARCHAR(50),
     city VARCHAR(40),
-    state VARCHAR(40),
-    city_tier VARCHAR(40),
+    state VARCHAR(40), 
+    city_tier INT,      --zmena
     signup_date DATE,
     is_prime SMALLINT,
     _source_file TEXT DEFAULT 'ecm_customers.csv',
@@ -21,8 +21,8 @@ CREATE TABLE IF NOT EXISTS bronze.order_items (
     order_id INT,
     product_id INT,
     quantity INT,
-    unit_price DECIMAL(10,2),
-    discount_pct TEXT,
+    unit_price DECIMAL(10,2), --zmena
+    discount_pct DECIMAL(10,2),
     _source_file TEXT DEFAULT 'ecm_order_items.csv',
     _loaded_at TIMESTAMPTZ DEFAULT now()
 );

@@ -4,7 +4,7 @@ SELECT
     NULLIF(TRIM(email),'') AS email,
     NULLIF(TRIM(city),'') AS city,
     NULLIF(TRIM(state),'') AS state,
-    NULLIF(TRIM(city_tier),'') AS city_tier,
+    city_tier   --zmena
     signup_date,
     is_prime
 FROM {{source('bronze','customers')}}
