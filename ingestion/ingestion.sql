@@ -21,8 +21,8 @@ CREATE TABLE IF NOT EXISTS bronze.order_items (
     order_id INT,
     product_id INT,
     quantity INT,
-    unit_price DECIMAL(10,2), --zmena
-    discount_pct DECIMAL(10,2),
+    unit_price DECIMAL(10,2), 
+    discount_pct INT, -- toto ma byt int
     _source_file TEXT DEFAULT 'ecm_order_items.csv',
     _loaded_at TIMESTAMPTZ DEFAULT now()
 );
