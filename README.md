@@ -1,0 +1,61 @@
+## Záverečný projekt ELT procesu v PostgreSQL pomocou DBT 
+### E-commerce orders & returns
+#### 1. Úvod a popis zdrojových dát
+#### 1.1 Výber datasetu
+
+Na projekt sme vybrali praktický dataset E-commerce orders & returns, ktorý predstavuje online marketplace v indickom trhu. Vybrali sme si tento dataset na zaklade jeho rozsahu a taktiež kvôli tomu, že reprezentuje realne obchodne procesy.
+<hr>
+
+#### 1.2 Biznis procesy
+
+Dataset zachytáva obchodné procesy online marketplace, ktoré súvisia s predajom produktov cez elektronický obchod. Uchováva informácie o zákazníkoch, produktoch, objednávkach, jednotlivé položky objednávok a vrátenie tovaru.
+<hr>
+
+#### 1.3 Typy údajov
+Zdrojové dáta nájdete tu. (je to Ecommerce orders & returns)
+
+Dataset je tvorený z 5 CSV suborov, ktoré predstavujú oblasti fungovania online obchodu. Každý CSV súbor obsahuje špecifické údaje pre každú jednu entitu:
+
+- ecm_products - eviduje informacie o kategorii, nazve produktu, cennikova cena, lokalita predaja a datum vydania
+- ecm_order_items - eviduje informácie o cene, objednanom mnozstve a zlave jednotlivých položkiek objednávok
+- ecm_orders - eviduje informacie o datumu, predajny kanal(web, app,...), sposob platby, kupony, stav dorucenia a datum dorucenia objednavky
+- ecm_returns - eviduje informáce ako sú dovod, datum poziadania a navrat penazi na vratenie tovaru
+- ecm_customers - eviduje informacie o mene, mail, mesto, stat, velkost mesta, datum vytvorenia uctu a predplatne expresnej sluzby zakaznika
+<hr>
+
+#### 1.4 ERD diagram
+
+![image_alt](https://github.com/FazulkaBob22/Ecommerce-ELT_DT26-27/blob/main/ecommerce_erd.png?raw=true)
+<p align=center>Obrázok 1. ERD schéma Ecommerce</p>
+<hr>
+
+#### 1.5 Zameranie analýzy
+Analýza daného datasetu bola zameraná na objednávky, vrátenia, zákazníkov a mestá. Zameriavali sme sa na údaje ktoré by mohli zaujímať biznis, napr:
+
+- najviac vrátené kategorie produktov
+- mestá s najväčším množstvom objednávok
+- najdrahšie objednávky podla mesta
+- zakazníci minuli najviac peňazí 
+- počet objednávok v čase po mesiacoch
+<hr>
+
+#### 2 Dimenzionálny model
+Vybrali sme si pre náš projekt star schema, ktorá obsahuje jednu tabuľku faktov a päť tabuliek dimenzií:
+
+- fact_order_item: obsahuje údaje o jednej položke v jednej objednávke. Sú tu údaje o množstve, cene za kus, percentuálnej zľave, počet vrátení a cena reklamácie.
+- dim_customer: údaje o zákaznikoch (meno, mail, mesto, štát, veľkosť mesta, dátum vytvorenia účtu a predplatné). Typ SCD 1.
+- dim_order: údaje o objednávke (predajný kanál, spôsob platby, kupónový kód, stav doručenia a dátum doručenia). Typ SCD 1.
+- dim_product: údaje o produkte (kategória, názov produktu, cenníkova cena, lokalita predaja a dátum vydania) Typ SCD 1.
+- dim_return_reason: obsahuje dôvod vrátenia. SCD 1.
+- dim_date: údaje o dátume (celý dátum, deň, mesiac, rok, deň v týždni, názov dňa, týždeň, názov dňa a štvrť rok). SCD 0.
+<br>
+
+Diagram nižšie znázorňuje prepojenie tabuľky faktov a dimenzii. V projekte používame architektúru Bronze → Silver → Gold → Reporting.
+
+![image_alt](https://github.com/FazulkaBob22/Ecommerce-ELT_DT26-27/blob/main/ecommerce_star_schema.png?raw=true)
+<p align=center>Obrázok 2. Schéma hviezdy pre Ecommerce</p>
+<hr>
+
+### Autori: Alex Meliška a Richard Bogdan
+
+
