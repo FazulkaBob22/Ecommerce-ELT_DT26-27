@@ -4,5 +4,5 @@ SELECT
     product_id,
     quantity,
     unit_price,
-    discount_pct 
+    discount_pct::INT -- pretypovanie lebo pôvodný ingestion mal discount_pct ako text
 FROM {{source('bronze','order_items')}}
