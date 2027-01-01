@@ -22,12 +22,18 @@ models:
       - name: city_tier
         data_tests:
           - not_null
+          - accepted_values:
+              arguments:
+                values: [1,2,3]
       - name: signup_date
         data_tests:
           - not_null
       - name: is_prime
         data_tests:
           - not_null
+          - accepted_values:
+              arguments:
+                values: [0,1]
   - name: dim_order
     columns:
       - name: order_id

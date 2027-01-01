@@ -4,5 +4,5 @@ SELECT
     product_id,
     quantity,
     unit_price,
-    discount_pct
+    discount_pct 
 FROM {{source('bronze','order_items')}}

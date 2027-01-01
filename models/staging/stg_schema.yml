@@ -13,6 +13,16 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: is_prime
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0,1]
+      - name: city_tier
+        data_tests:
+        - accepted_values:
+              arguments:
+                values: [1,2,3]  
   - name: stg_order_items
     columns:
       - name: item_id
