@@ -356,3 +356,89 @@ Vlastné testy v DBT **fungujú tak, že hľadá nesprávne záznamy**. Ak dotaz
 ### Autori: Alex Meliška a Richard Bogdan
 <hr>
 
+## 4. Analytické reporty a vizualizácia dát v pgAdmin
+
+Pripravili sme **päť** dbt `reporting` modelov (nachádzajú sa v `models/reporting`), keď spustíme `dbt build` tak vzniknú ako pohľady. Dotazy ktoré sme používali v `Query Builder` v `PgAdmin` sú uložené v `analysis/analytic_queries.sql`, dotazy sme následne zobrazili pomocou `Graph Visualiser` a uložili ako `PNG` obrázky do priečinku `analysis/`.
+<hr>
+
+### 4.1 Graf 1: Najviac vrátené kategórie produktov
+
+Táto vizualizácia zobrazuje **kategórie podľa množstva vráteného tovaru**. Graf nám ukazuje, že najčastejšie vrátenou kategóriou je `Fashion`, zatiaľ čo všetky ostatné sú oveľa menej často vratené. Čo dáva zmysel, kedže je to online obchod a zákaznici si nemôžu odmerať oblečenie.
+```
+SELECT category, return_count
+FROM dbt_reporting.rpt_categories_by_return_count
+```
+<p align="center">
+  <img src="https://github.com/FazulkaBob22/Ecommerce-ELT_DT26-27/blob/main/analyses/graph_categories_by_return_count.png?raw=true" alt="category by return">
+</p>
+
+> <p align=center>Graf 1 Kategorie s najväčším počtom vrátení</p>
+<hr>
+
+### 4.2 Graf 2: Mesta s najväčším počtom kúpených produktov
+
+Táto vizualizácia nám zobrazuje 10 miest, podľa **počtu kúpených produktov**. Najväčši podiel koláča majú `Mumbai` a `Delhi`. Skoro všetky mestá na grafe sú na liste desiatich najväčších miest Indie, okrem Nagpur (je trináste najväčšie mesto).
+
+```
+SELECT city, items_bought
+FROM dbt_reporting.rpt_cities_by_amount_of_items_bought
+LIMIT 10
+```
+<p align="center">
+  <img src="https://github.com/FazulkaBob22/Ecommerce-ELT_DT26-27/blob/main/analyses/graph_cities_by_amount_of_items_bought.png?raw=true" alt="cities by amount bought">
+</p>
+
+> <p align=center>Graf 2 Mestá s najväčším počtom kúpených produktov</p>
+<hr>
+
+### 4.3 Graf 3: Najdrahšie Objednávky podľa mesta
+
+Táto vizualizácia nám ukazuje **peňažnú hodnotu siedmich najdrahších objednávok a mesto ku ktorému patria**. Najdrahšia objednávka je v `Jammu` (70 tisíc) a tesne za ňou je `Delhi` (67 tisíc) a `Bengaluru` (63 tisíc). Všetky ostatné objednávky boli pod 60 tisíc. 
+```
+SELECT city, whole_order
+FROM dbt_reporting.rpt_city_most_expensive_orders
+```
+<p align="center">
+  <img src="https://github.com/FazulkaBob22/Ecommerce-ELT_DT26-27/blob/main/analyses/graph_city_most_expensive_orders.png?raw=true" alt="city most expensive orders">
+</p>
+
+> <p align=center>Graf 3 Najdrahšie objednávky podľa mesta</p>
+<hr>
+
+### 4.4 Graf 4: Zákaznici ktorý minuli najviac peňazí
+
+Táto vizualizácia nám zobrazuje **siedmich zákaznikov ktorí minuli najviac peňazí a ich mená**. Zakazník, ktorý bezkonkurenčne minul najviac peňazí je `Mary Das` (869 tisíc), všetci ostatní zákazníci minuli 300 tisíc a menej.
+```
+SELECT name, amount_spent
+FROM dbt_reporting.rpt_customers_by_amount_spent
+```
+<p align="center">
+  <img src="https://github.com/FazulkaBob22/Ecommerce-ELT_DT26-27/blob/main/analyses/graph_customers_by_amount_spent.png?raw=true" alt="customers by amount spent">
+</p>
+
+> <p align=center>Graf 4 Zákaznici ktorí minuli najviac peňazí</p>
+<hr>
+
+### 4.5 Graf 5: Vývoj objednávok podľa mesiacov
+
+Na tejto vizualizácíi vidíme **vývoj počtu objednávok v čase podľa mesiacov**. Vidíme že najviac objednávok sa uskutočnilo v `októbri 2025` a `októbri 2024`.
+```
+SELECT order_month, order_amount
+FROM dbt_reporting.rpt_orders_by_month
+ORDER BY order_month ASC
+```
+<p align="center">
+  <img src="https://github.com/FazulkaBob22/Ecommerce-ELT_DT26-27/blob/main/analyses/graph_orders_by_month.png?raw=true" alt="orders by month">
+</p>
+
+> <p align=center>Graf 5 Vývoj objednávok podľa mesiacov</p>
+<hr>
+
+### Vyhlásenie o použití AI pri tvorbe projektu
+AI bolo použité pri týchto aspektoch projektu:
+- Pri písaní window functions
+- Vysvetlenie chybných sql prikazov
+- Pomoc pri dokumentácii faktovej tabuľky
+<hr>
+
+##Autori: Alexander Meliška a Richard Bogdan
