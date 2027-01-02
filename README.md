@@ -85,6 +85,70 @@ CREATE TABLE IF NOT EXISTS bronze.customers (
     _loaded_at TIMESTAMPTZ DEFAULT now()
 );
 ```
+<hr>
+
+###3.2 Load
+#### 3.2.1 Naplnenie bronze vrstvy
+Následne, sme začali transakciu pomocou príkazu `BEGIN` kde sme vykonávali
+operácie na **prípravu a naplnenie tabuliek**.
+
+```
+TRUNCATE bronze.customers,
+bronze.order_items,
+bronze.orders,
+bronze.products,
+bronze.returns;
+```
+> vyčistenie dát z tabuliek
+
+```
+\COPY bronze.customers (customer_id, full_name, email, city, state, city_tier, signup_date, is_prime) FROM 'data/ecm_customers.csv' WITH (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+```
+> Ukážka načítania dát z tabuľky
+
+Na načítanie dát sme využili príkaz `\COPY`,  pomocou ktorého importujeme údaje zo
+zdrojového `CSV` súboru do tabuľky `bronze.customers`.Súčasťou príkazu je aj cesta k zdrojovému súboru, z ktorého sa údaje načítavajú. Pri importe sme definovali aj parametre vstupného súboru:
+
+- `FORMAT CSV` - formát zdrojového súboru
+- `HEADER TRUE` - prvý riadok súboru obsahuje názvy stĺpcov
+- `DELIMETER ','` - oddeľovací znak medzi hodnotami
+
+Po úspešnom vykonaní operácií použijeme príkaz `COMMIT`, ktorým potvrdíme vykonané zmeny v databáze a ukončíme transakciu.
+
+Teraz, máme `bronze` vrstvu hotovú a môžeme spustiť SQL skript pomocou `PostreSQL` klienta ***psql***,
+ktorý vykoná všetky príkazy potrebné na vytvorenie a naplnenie `bronze` vrstvy.
+
+```
+psql -h localhost -U postgres -d ecommerce_dbt -f ingestion.sql
+```
+<hr>
+
+#### 3.2.2 Zdroje (sources.yml)
+
+Aby DBT vedeli pracovať s údajmi z `bronze` vrstvy, tak vytvoríme konfiguračný súbor `sources.yml`:
+
+```
+version: 1
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: customers
+      - name: order_items
+      - name: orders
+      - name: products
+      - name: returns
+```
+Slúži na definovanie zdrojových tabuliek, s ktorými bude DBT pracovať:
+- `version` - verzia
+- `sources` - označuje začiatok definície zdrojových tabuliek
+- `name: bronze` - názov zdroja
+- `schema` - názov PostgreSQL schémy
+- `tables` - zoznam tabuliek patriacich zdroju
+- `name: customers` - názov tabuľky v PostgreSQL
+<hr>
+
 
 ### Autori: Alex Meliška a Richard Bogdan
 
