@@ -434,6 +434,19 @@ ORDER BY order_month ASC
 > <p align=center>Graf 5 Vývoj objednávok podľa mesiacov</p>
 <hr>
 
+### 4.6 Graf závislosti
+
+Ukazuje nám, ktorý model vychádza z ktorého a ako dáta tečú od zdrojov po výsledné tabuľky. DBT ho zostaví automaticky podľa funkcií `source()` a `ref()`.
+Na zobrazenie grafu potrebujeme použiť DBT príkazy `dbt docs generate` a `dbt docs serve`
+
+- `dbt docs generate`: vytvorí dokumentáciu projektu
+- `dbt docs serve`: zapne lokálny server na zobrazenie dokumentácie
+
+<p align="center">
+  <img src="https://github.com/FazulkaBob22/Ecommerce-ELT_DT26-27/blob/main/lineage_graph.png?raw=true" alt="linear graph">
+</p>
+<hr>
+
 ### Vyhlásenie o použití AI pri tvorbe projektu
 AI bolo použité pri týchto aspektoch projektu:
 - Pri písaní window functions
@@ -441,4 +454,4 @@ AI bolo použité pri týchto aspektoch projektu:
 - Pomoc pri dokumentácii faktovej tabuľky
 <hr>
 
-##Autori: Alexander Meliška a Richard Bogdan
+## Autori: Alexander Meliška a Richard Bogdan
